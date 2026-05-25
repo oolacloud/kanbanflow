@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
 
 // Health check
@@ -24,4 +24,8 @@ if (process.env.NODE_ENV === 'production') {
   );
 }
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+server.on('error', err => {
+  console.error('Server error:', err.message);
+  process.exit(1);
+});
