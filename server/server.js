@@ -3,6 +3,10 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import authRoutes from './routes/auth.js';
+import usuariosRoutes from './routes/usuarios.js';
+import historiasRoutes from './routes/historias.js';
+import bitacoraRoutes from './routes/bitacora.js';
 
 dotenv.config();
 
@@ -12,6 +16,11 @@ const PORT = process.env.PORT || 3001;
 
 app.use(express.json({ limit: '1mb' }));
 app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
+
+app.use('/api', authRoutes);
+app.use('/api/usuarios', usuariosRoutes);
+app.use('/api/historias', historiasRoutes);
+app.use('/api/bitacora', bitacoraRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
